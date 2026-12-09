@@ -42,4 +42,5 @@ namespace Platform::Display {
   auto SwapWindow() -> void { SDL_RenderPresent(renderer_g); }
 
   auto GetRenderer() -> SDL_Renderer * { return renderer_g; }
+  auto GetWindow() -> SDL_Window * { return window_g; }
 } // namespace Platform::Display
