@@ -9,7 +9,7 @@
 
 auto main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) -> int {
   if (!Platform::Display::Create("Game Template", 800, 600)) {
-    SDL_Log("Failed to create display");
+    SDL_Log("Failed to create display: %s", SDL_GetError());
 
     Platform::Display::Destroy();
     return 1;
