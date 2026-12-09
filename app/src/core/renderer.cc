@@ -2,15 +2,11 @@
 
 #include "./renderer.hh"
 
-#include "../platform/display.hh"
-
-#include <GLES3/gl32.h>
+#include <SDL3/SDL.h>
 
 namespace Core::Renderer {
-  auto Create(Platform::Display::SizeInPx window_size) -> void {
-    glViewport(0, 0, window_size.width, window_size.height);
-    glClearColor(0.0F, 0.0F, 1.0F, 1.0F);
+  auto Render(SDL_Renderer *const renderer) -> void {
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
   }
-
-  auto Render() -> void { glClear(GL_COLOR_BUFFER_BIT); }
 } // namespace Core::Renderer

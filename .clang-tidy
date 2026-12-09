@@ -5,4 +5,7 @@ Checks: >
   modernize-*,
   performance-*,
   readability-*,
-  -modernize-use-nodiscard
+  -modernize-use-nodiscard,
+  -cppcoreguidelines-pro-type-vararg,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -readability-magic-numbers

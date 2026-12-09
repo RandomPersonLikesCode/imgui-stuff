@@ -7,68 +7,39 @@
 
 namespace {
   SDL_Window *window_g = nullptr;
-  SDL_GLContext context_g = nullptr;
+  SDL_Renderer *renderer_g = nullptr;
 } // namespace
 
 namespace Platform::Display {
   [[nodiscard]]
   auto Create(const char *title, int width, int height) -> bool {
     // Avoid double init
-    // When window/context is not nullptr in the second
-    // call, it evaluates to false
-    SDL_assert((window_g == nullptr || context_g == nullptr) &&
+    SDL_assert((window_g == nullptr || renderer_g == nullptr) &&
                "display is double-initialized");
 
     SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
 
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK,
-                        SDL_GL_CONTEXT_PROFILE_ES);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 2);
-    SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
-
     if (!SDL_Init(SDL_INIT_VIDEO)) {
       return false;
     }
 
-    window_g = SDL_CreateWindow(title, width, height,
-                                SDL_WINDOW_FULLSCREEN | SDL_WINDOW_OPENGL);
-
-    if (window_g == nullptr) {
+    if (!SDL_CreateWindowAndRenderer(title, width, height,
+                                     SDL_WINDOW_FULLSCREEN, &window_g,
+                                     &renderer_g)) {
       return false;
     }
-
-    context_g = SDL_GL_CreateContext(window_g);
-
-    if (context_g == nullptr) {
-      return false;
-    }
-
-    SDL_GL_MakeCurrent(window_g, context_g);
-    SDL_GL_SetSwapInterval(1); // Enable VSync
 
     return true;
   }
 
   auto Destroy() -> void {
-    SDL_GL_MakeCurrent(nullptr, nullptr);
-    SDL_GL_DestroyContext(context_g);
+    SDL_DestroyRenderer(renderer_g);
     SDL_DestroyWindow(window_g);
     SDL_Quit();
   }
 
-  auto SwapWindow() -> void { SDL_GL_SwapWindow(window_g); }
+  auto SwapWindow() -> void { SDL_RenderPresent(renderer_g); }
 
-  auto GetSizeInPx() -> SizeInPx {
-    int width = 0;
-    int height = 0;
-
-    SDL_GetWindowSizeInPixels(window_g, &width, &height);
-
-    return {
-      .width = width,
-      .height = height,
-    };
-  }
+  auto GetRenderer() -> SDL_Renderer * { return renderer_g; }
 } // namespace Platform::Display

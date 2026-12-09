@@ -2,18 +2,13 @@
 
 #pragma once
 
-#include <SDL3/SDL.h>
+struct SDL_Renderer;
 
 namespace Platform::Display {
-  struct SizeInPx {
-    int width;
-    int height;
-  };
-
   [[nodiscard]]
   auto Create(const char *title, int width, int height) -> bool;
   auto Destroy() -> void;
 
   auto SwapWindow() -> void;
-  auto GetSizeInPx() -> SizeInPx;
+  auto GetRenderer() -> SDL_Renderer *;
 } // namespace Platform::Display

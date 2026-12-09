@@ -2,9 +2,8 @@
 
 #pragma once
 
-#include "../platform/display.hh"
+struct SDL_Renderer;
 
 namespace Core::Renderer {
-  auto Create(Platform::Display::SizeInPx window_size) -> void;
-  auto Render() -> void;
+  auto Render(SDL_Renderer *const renderer) -> void;
 } // namespace Core::Renderer
