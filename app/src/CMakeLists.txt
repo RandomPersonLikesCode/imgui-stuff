@@ -6,10 +6,12 @@ add_library("main" SHARED
   "platform/display.cc"
   "platform/event_handler.cc"
   "core/renderer.cc"
+  "core/overlay.cc"
 
   "platform/display.hh"
   "platform/event_handler.hh"
   "core/renderer.hh"
+  "core/overlay.hh"
 
   # Third-party
   "../../vendor/imgui.cpp"

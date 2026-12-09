@@ -5,5 +5,5 @@
 struct SDL_Renderer;
 
 namespace Core::Renderer {
-  auto Render(SDL_Renderer *renderer) -> void;
+  auto Render() -> void;
 } // namespace Core::Renderer
