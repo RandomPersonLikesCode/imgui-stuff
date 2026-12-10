@@ -17,7 +17,7 @@ auto main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) -> int {
   }
 
   Core::Overlay::Create(
-      SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay()) - 0.3F);
+      SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay()) * 0.8F);
 
   while (Platform::EventHandler::IsAppRunning()) {
     Platform::EventHandler::HandleEvents();
