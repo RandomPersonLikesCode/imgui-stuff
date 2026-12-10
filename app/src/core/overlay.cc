@@ -3,6 +3,7 @@
 #include "./overlay.hh"
 
 #include "../platform/display.hh"
+#include "fonts/inter_regular_compressed.h"
 #include "imgui.h"
 #include "imgui_impl_sdl3.h"
 #include "imgui_impl_sdlrenderer3.h"
@@ -11,6 +12,11 @@ namespace Core::Overlay {
   auto Create(float scaling) -> void {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
+
+    ImGuiIO &io = ImGui::GetIO();
+    ImFont *inter_font = io.Fonts->AddFontFromMemoryCompressedTTF(
+        InterRegularCompressed_compressed_data,
+        InterRegularCompressed_compressed_size, 18.0F);
 
     ImGuiStyle &style = ImGui::GetStyle();
     style.ScaleAllSizes(scaling);
@@ -36,6 +42,8 @@ namespace Core::Overlay {
     ImGui::Begin("Debug");
     ImGui::Text("Render backend: %s",
                 SDL_GetRendererName(Platform::Display::GetRenderer()));
+    ImGui::Text("Russian: Привет!");
+    ImGui::Text("Polish: Cześć!");
     ImGui::End();
   }
 
